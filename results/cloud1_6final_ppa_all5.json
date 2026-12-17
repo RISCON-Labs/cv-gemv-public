@@ -1,0 +1,663 @@
+{
+  "schema_version": "corvel-cvgemv-r18-cloud1-6final-v1",
+  "generated_utc": "2026-12-03T14:19:10Z",
+  "setup_slack_margin_ps": 0,
+  "orfs_image": "openroad/orfs@sha256:9aeafa602de8317ea294ec24b95755437546111a08e4e1bce452339401da14b2",
+  "workload": "Qwen2.5-0.5B L12 mlp.down_proj (896x4864, 2 tokens, Verilator 5.052 gate-level SAIF)",
+  "designs_expected": 10,
+  "designs_completed_full_m2": 7,
+  "designs_completed_6final_area_drc_gl": 8,
+  "missing_full_m2": [
+    "asap7/int4_g128_mac256",
+    "nangate45/mxfp4_e2m1_mac256",
+    "nangate45/int4_g128_mac256"
+  ],
+  "all_completed": false,
+  "azure_billing_audit": {
+    "sku": "Standard_F16as_v6",
+    "rate_usd_per_hr": 0.768,
+    "phase1_asap7_s": 5177,
+    "phase1_est_usd": 1.104,
+    "phase2_nangate45_s": 2148,
+    "phase2_est_usd": 0.458,
+    "total_uptime_s": 7325,
+    "total_est_usd": 1.563,
+    "subcap_usd": 1.5,
+    "subcap_delta_usd": 0.063,
+    "final_vm_state_verified": "VM deallocated",
+    "note": "Budget guard halted new Nangate45 ORFS launches before mxfp4/int4_g128; phase2 ran +8m for pending nvfp4 SAIF+OpenSTA finishing cleanly at $1.563 total (leaving $2.437 under the $4.00 combined cap)."
+  },
+  "results": {
+    "asap7": {
+      "cv_gemv_r18_p16t16": {
+        "design": "cv_gemv_r18_p16t16",
+        "platform": "asap7",
+        "setup_slack_margin_ps": 0,
+        "stage": "6_final_spef",
+        "orfs_image": "openroad/orfs@sha256:9aeafa602de8317ea294ec24b95755437546111a08e4e1bce452339401da14b2",
+        "cell_area_um2": 6399.77,
+        "sta_area_um2": 6400.0,
+        "core_utilization": 0.539201,
+        "setup_worst_slack_ns": -0.0041,
+        "hold_worst_slack_ns": 0.01152,
+        "setup_violation_count": 1,
+        "hold_violation_count": 0,
+        "met_target": false,
+        "min_period_ns": 0.96791,
+        "fmax_mhz": 1033.16,
+        "clock_used_mhz": 995.92,
+        "route_drc_violations": 0,
+        "replay": "PASS",
+        "cycles_per_token": 17472,
+        "reads_per_token": 17024,
+        "window_s": 3.4949e-05,
+        "saif_annotated_pins": 196991,
+        "saif_unannotated_pins": 2,
+        "power_mw": {
+          "Sequential": {
+            "int_mw": 3.2791,
+            "sw_mw": 0.4339,
+            "leak_uw": 0.5272,
+            "tot_mw": 3.7135
+          },
+          "Combinational": {
+            "int_mw": 8.6186,
+            "sw_mw": 14.2705,
+            "leak_uw": 4.0082,
+            "tot_mw": 22.8931
+          },
+          "Clock": {
+            "int_mw": 1.6251,
+            "sw_mw": 1.0346,
+            "leak_uw": 0.1216,
+            "tot_mw": 2.6598
+          },
+          "Macro": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Pad": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Total": {
+            "int_mw": 13.5228,
+            "sw_mw": 15.7389,
+            "leak_uw": 4.6569,
+            "tot_mw": 29.2663
+          }
+        },
+        "workload_power_mw": 29.2663,
+        "M1_gmac_s_per_mm2": 38816.61,
+        "M2_pj_per_useful_mac": 0.117347,
+        "M3_bits_per_useful_mac": 4.875,
+        "remote_6final_sha256": {
+          "6_final.odb": "a671c92ed080b426bd690bc2c98ab6848d0e293711c4e59190671fa540b150aa",
+          "6_final.v": "b2c31829b9d7b18ee4b12effcf0f1de48fb997e3c85be86497296e169bb6a689",
+          "6_final.spef": "647f977a0888bda3a2bc834a605aad43a81f1f3f0bc2dc1c0a9c9b7b053bbb8a",
+          "6_final.sdc": "6a5c92659c91771d74d14c556e724876c05e0b5d92ad2e65fb4b0e3dbb3a1c44"
+        }
+      },
+      "cv_gemv_r18_g32sh_p16t16": {
+        "design": "cv_gemv_r18_g32sh_p16t16",
+        "platform": "asap7",
+        "setup_slack_margin_ps": 0,
+        "stage": "6_final_spef",
+        "orfs_image": "openroad/orfs@sha256:9aeafa602de8317ea294ec24b95755437546111a08e4e1bce452339401da14b2",
+        "cell_area_um2": 6548.91,
+        "sta_area_um2": 6549.0,
+        "core_utilization": 0.538869,
+        "setup_worst_slack_ns": 0.00679,
+        "hold_worst_slack_ns": 0.01237,
+        "setup_violation_count": 0,
+        "hold_violation_count": 0,
+        "met_target": true,
+        "min_period_ns": 0.99321,
+        "fmax_mhz": 1006.84,
+        "clock_used_mhz": 1000.0,
+        "route_drc_violations": 0,
+        "replay": "PASS",
+        "cycles_per_token": 17472,
+        "reads_per_token": 17024,
+        "window_s": 3.4949e-05,
+        "saif_annotated_pins": 201826,
+        "saif_unannotated_pins": 2,
+        "power_mw": {
+          "Sequential": {
+            "int_mw": 3.2925,
+            "sw_mw": 0.4902,
+            "leak_uw": 0.5298,
+            "tot_mw": 3.7832
+          },
+          "Combinational": {
+            "int_mw": 8.9147,
+            "sw_mw": 14.298,
+            "leak_uw": 4.1688,
+            "tot_mw": 23.2168
+          },
+          "Clock": {
+            "int_mw": 1.6981,
+            "sw_mw": 1.0697,
+            "leak_uw": 0.1276,
+            "tot_mw": 2.7679
+          },
+          "Macro": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Pad": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Total": {
+            "int_mw": 13.9053,
+            "sw_mw": 15.8579,
+            "leak_uw": 4.8261,
+            "tot_mw": 29.768
+          }
+        },
+        "workload_power_mw": 29.768,
+        "M1_gmac_s_per_mm2": 38088.15,
+        "M2_pj_per_useful_mac": 0.119358,
+        "M3_bits_per_useful_mac": 4.880859,
+        "remote_6final_sha256": {
+          "6_final.odb": "a43b8a0c934d0a8514509eb32a7204bd0f99353275db132cd8ab2c1e0245086a",
+          "6_final.v": "f4849b724832dcfc4ace597180fc2a2f734d779c4e6c7c46988607004ca0af55",
+          "6_final.spef": "afdc9ba5a7fe48dd501ea723765e675aaba510fea16b20922388c973c9b9be86",
+          "6_final.sdc": "0b10a664a0c2a775b048e0b6bfc32dc41a37554bc5bed0776d0f346cdc5ae8f5"
+        }
+      },
+      "mxfp4_e2m1_mac256": {
+        "design": "mxfp4_e2m1_mac256",
+        "platform": "asap7",
+        "setup_slack_margin_ps": 0,
+        "stage": "6_final_spef",
+        "orfs_image": "openroad/orfs@sha256:9aeafa602de8317ea294ec24b95755437546111a08e4e1bce452339401da14b2",
+        "cell_area_um2": 8288.28,
+        "sta_area_um2": 8288.0,
+        "core_utilization": 0.552819,
+        "setup_worst_slack_ns": -0.1851,
+        "hold_worst_slack_ns": 0.00823,
+        "setup_violation_count": 145,
+        "hold_violation_count": 0,
+        "met_target": false,
+        "min_period_ns": 1.1851,
+        "fmax_mhz": 843.81,
+        "clock_used_mhz": 843.81,
+        "route_drc_violations": 0,
+        "replay": "PASS",
+        "cycles_per_token": 17416,
+        "reads_per_token": 17024,
+        "window_s": 3.4837e-05,
+        "saif_annotated_pins": 268969,
+        "saif_unannotated_pins": 2,
+        "power_mw": {
+          "Sequential": {
+            "int_mw": 3.6118,
+            "sw_mw": 0.3549,
+            "leak_uw": 0.5835,
+            "tot_mw": 3.9672
+          },
+          "Combinational": {
+            "int_mw": 11.5046,
+            "sw_mw": 16.2635,
+            "leak_uw": 6.5627,
+            "tot_mw": 27.7747
+          },
+          "Clock": {
+            "int_mw": 1.8474,
+            "sw_mw": 1.2445,
+            "leak_uw": 0.1422,
+            "tot_mw": 3.092
+          },
+          "Macro": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Pad": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Total": {
+            "int_mw": 16.9637,
+            "sw_mw": 17.8629,
+            "leak_uw": 7.2884,
+            "tot_mw": 34.8339
+          }
+        },
+        "workload_power_mw": 34.8339,
+        "M1_gmac_s_per_mm2": 25476.15,
+        "M2_pj_per_useful_mac": 0.139223,
+        "M3_bits_per_useful_mac": 4.75,
+        "remote_6final_sha256": {
+          "6_final.odb": "ef3ee141533438dde19c8e4a2f0cdfcc8a8a56432d36db6fab2a9b13cffbc758",
+          "6_final.v": "0e591128f8a5fc176cf6cc864f6ecba0b9cc3e1ae730514a120fa0d1c8aaf362",
+          "6_final.spef": "b8fbdc9df4b99f98a867000c347f6679d464ef5c08e3121969b33371c029cd4a",
+          "6_final.sdc": "ca8f1cae6610ed83cd91c0a1397cf63df95d6ab34968c5b77a90fd83b32e8e48"
+        }
+      },
+      "nvfp4_e2m1_e4m3_mac256": {
+        "design": "nvfp4_e2m1_e4m3_mac256",
+        "platform": "asap7",
+        "setup_slack_margin_ps": 0,
+        "stage": "6_final_spef",
+        "orfs_image": "openroad/orfs@sha256:9aeafa602de8317ea294ec24b95755437546111a08e4e1bce452339401da14b2",
+        "cell_area_um2": 11643.6,
+        "sta_area_um2": 11644.0,
+        "core_utilization": 0.559694,
+        "setup_worst_slack_ns": -0.24254,
+        "hold_worst_slack_ns": 0.00837,
+        "setup_violation_count": 410,
+        "hold_violation_count": 0,
+        "met_target": false,
+        "min_period_ns": 1.24254,
+        "fmax_mhz": 804.8,
+        "clock_used_mhz": 804.8,
+        "route_drc_violations": 0,
+        "replay": "PASS",
+        "cycles_per_token": 17528,
+        "reads_per_token": 17024,
+        "window_s": 3.5061e-05,
+        "saif_annotated_pins": 372462,
+        "saif_unannotated_pins": 2,
+        "power_mw": {
+          "Sequential": {
+            "int_mw": 5.7064,
+            "sw_mw": 0.8261,
+            "leak_uw": 0.9021,
+            "tot_mw": 6.5333
+          },
+          "Combinational": {
+            "int_mw": 14.9221,
+            "sw_mw": 19.4779,
+            "leak_uw": 9.6262,
+            "tot_mw": 34.4096
+          },
+          "Clock": {
+            "int_mw": 2.7422,
+            "sw_mw": 1.8723,
+            "leak_uw": 0.2092,
+            "tot_mw": 4.6147
+          },
+          "Macro": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Pad": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Total": {
+            "int_mw": 23.3707,
+            "sw_mw": 22.1762,
+            "leak_uw": 10.738,
+            "tot_mw": 45.5577
+          }
+        },
+        "workload_power_mw": 45.5577,
+        "M1_gmac_s_per_mm2": 17185.87,
+        "M2_pj_per_useful_mac": 0.183254,
+        "M3_bits_per_useful_mac": 5.0,
+        "remote_6final_sha256": {
+          "6_final.odb": "d59df5acde7fc1b299e20b4ce664165065661aebdfab974315fe17d0e77a140c",
+          "6_final.v": "a44b2beba7e7cb9f24a947dbb09fb54ae6427e9f86b36b30df35fc6e8e2c831f",
+          "6_final.spef": "c8e1e51fd3fd2dc96372e60d67b9d6dc10903cfda5a3cbf7a5dcbbe38467f71f",
+          "6_final.sdc": "63776d93307e2dd55e4b6514947c72a8469fa850a8fab5d2153b455969f101c7"
+        }
+      }
+    },
+    "nangate45": {
+      "cv_gemv_r18_p16t16": {
+        "design": "cv_gemv_r18_p16t16",
+        "platform": "nangate45",
+        "setup_slack_margin_ps": 0,
+        "stage": "6_final_spef",
+        "orfs_image": "openroad/orfs@sha256:9aeafa602de8317ea294ec24b95755437546111a08e4e1bce452339401da14b2",
+        "cell_area_um2": 79027.5,
+        "sta_area_um2": 79028.0,
+        "core_utilization": 0.458103,
+        "setup_worst_slack_ns": 2.11,
+        "hold_worst_slack_ns": 0.02,
+        "setup_violation_count": 0,
+        "hold_violation_count": 0,
+        "met_target": true,
+        "min_period_ns": 1.51,
+        "fmax_mhz": 664.01,
+        "clock_used_mhz": 250.0,
+        "route_drc_violations": 0,
+        "replay": "PASS",
+        "cycles_per_token": 17472,
+        "reads_per_token": 17024,
+        "window_s": 0.000139796,
+        "saif_annotated_pins": 164254,
+        "saif_unannotated_pins": 2,
+        "power_mw": {
+          "Sequential": {
+            "int_mw": 3.6894,
+            "sw_mw": 0.8942,
+            "leak_uw": 181.353,
+            "tot_mw": 4.765
+          },
+          "Combinational": {
+            "int_mw": 13.0268,
+            "sw_mw": 19.5635,
+            "leak_uw": 1412.61,
+            "tot_mw": 34.0029
+          },
+          "Clock": {
+            "int_mw": 1.3312,
+            "sw_mw": 1.5147,
+            "leak_uw": 18.7848,
+            "tot_mw": 2.8647
+          },
+          "Macro": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Pad": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Total": {
+            "int_mw": 18.0475,
+            "sw_mw": 21.9723,
+            "leak_uw": 1612.792,
+            "tot_mw": 41.6326
+          }
+        },
+        "workload_power_mw": 41.6326,
+        "M1_gmac_s_per_mm2": 789.08,
+        "M2_pj_per_useful_mac": 0.667724,
+        "M3_bits_per_useful_mac": 4.875,
+        "remote_6final_sha256": {
+          "6_final.odb": "bc20da51ecacacd28ab9827d18e7d5e5ee494569f3b0128761adbf840a7ea15e",
+          "6_final.v": "e1328aa3546344af383ed257f71078e86d6deee75a11d322570c1642a953c444",
+          "6_final.spef": "52972f5b314c4d9c8f3dd272cc60f9ca3880991a075e0a088f82906abc3213d4",
+          "6_final.sdc": "2101c27137a12d50544e489d1d6e25c5d108a616302852d497c9c255a5c0c322"
+        }
+      },
+      "cv_gemv_r18_g32sh_p16t16": {
+        "design": "cv_gemv_r18_g32sh_p16t16",
+        "platform": "nangate45",
+        "setup_slack_margin_ps": 0,
+        "stage": "6_final_spef",
+        "orfs_image": "openroad/orfs@sha256:9aeafa602de8317ea294ec24b95755437546111a08e4e1bce452339401da14b2",
+        "cell_area_um2": 80706.5,
+        "sta_area_um2": 80707.0,
+        "core_utilization": 0.456802,
+        "setup_worst_slack_ns": 2.16,
+        "hold_worst_slack_ns": 0.02,
+        "setup_violation_count": 0,
+        "hold_violation_count": 0,
+        "met_target": true,
+        "min_period_ns": 1.5,
+        "fmax_mhz": 667.2,
+        "clock_used_mhz": 250.0,
+        "route_drc_violations": 0,
+        "replay": "PASS",
+        "cycles_per_token": 17472,
+        "reads_per_token": 17024,
+        "window_s": 0.000139796,
+        "saif_annotated_pins": 168592,
+        "saif_unannotated_pins": 2,
+        "power_mw": {
+          "Sequential": {
+            "int_mw": 3.709,
+            "sw_mw": 0.8761,
+            "leak_uw": 182.2659,
+            "tot_mw": 4.7673
+          },
+          "Combinational": {
+            "int_mw": 13.325,
+            "sw_mw": 20.1248,
+            "leak_uw": 1446.599,
+            "tot_mw": 34.8964
+          },
+          "Clock": {
+            "int_mw": 1.2986,
+            "sw_mw": 1.5123,
+            "leak_uw": 18.2182,
+            "tot_mw": 2.8291
+          },
+          "Macro": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Pad": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Total": {
+            "int_mw": 18.3326,
+            "sw_mw": 22.5129,
+            "leak_uw": 1647.127,
+            "tot_mw": 42.4927
+          }
+        },
+        "workload_power_mw": 42.4927,
+        "M1_gmac_s_per_mm2": 772.66,
+        "M2_pj_per_useful_mac": 0.681518,
+        "M3_bits_per_useful_mac": 4.880859,
+        "remote_6final_sha256": {
+          "6_final.odb": "febd2ce33146410b1b9e2c8b01723ebee0b01b921b6198bc8504d3ede6106451",
+          "6_final.v": "404be37a891b38d17ec3b565e8e9b3565b56587fcaadaf2de97d5c1a874414e1",
+          "6_final.spef": "91767ff100398e564df966eec93a206d667fc2b4fdc690cca960259374777683",
+          "6_final.sdc": "738fee7ffe8b971db4ef06668a8eaf770ae10db58167c9f99c6a7b809271dfe6"
+        }
+      },
+      "nvfp4_e2m1_e4m3_mac256": {
+        "design": "nvfp4_e2m1_e4m3_mac256",
+        "platform": "nangate45",
+        "setup_slack_margin_ps": 0,
+        "stage": "6_final_spef",
+        "orfs_image": "openroad/orfs@sha256:9aeafa602de8317ea294ec24b95755437546111a08e4e1bce452339401da14b2",
+        "cell_area_um2": 128818.0,
+        "sta_area_um2": 128818.0,
+        "core_utilization": 0.446797,
+        "setup_worst_slack_ns": 1.36,
+        "hold_worst_slack_ns": 0.01,
+        "setup_violation_count": 0,
+        "hold_violation_count": 0,
+        "met_target": true,
+        "min_period_ns": 2.64,
+        "fmax_mhz": 378.2,
+        "clock_used_mhz": 250.0,
+        "route_drc_violations": 0,
+        "replay": "PASS",
+        "cycles_per_token": 17528,
+        "reads_per_token": 17024,
+        "window_s": 0.000140244,
+        "saif_annotated_pins": 316464,
+        "saif_unannotated_pins": 2,
+        "power_mw": {
+          "Sequential": {
+            "int_mw": 7.1862,
+            "sw_mw": 1.4297,
+            "leak_uw": 312.9775,
+            "tot_mw": 8.929
+          },
+          "Combinational": {
+            "int_mw": 16.9857,
+            "sw_mw": 24.8664,
+            "leak_uw": 2442.973,
+            "tot_mw": 44.2951
+          },
+          "Clock": {
+            "int_mw": 2.2745,
+            "sw_mw": 2.6422,
+            "leak_uw": 32.0741,
+            "tot_mw": 4.9488
+          },
+          "Macro": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Pad": {
+            "int_mw": 0.0,
+            "sw_mw": 0.0,
+            "leak_uw": 0.0,
+            "tot_mw": 0.0
+          },
+          "Total": {
+            "int_mw": 26.4464,
+            "sw_mw": 28.9383,
+            "leak_uw": 2788.129,
+            "tot_mw": 58.1729
+          }
+        },
+        "workload_power_mw": 58.1729,
+        "M1_gmac_s_per_mm2": 482.54,
+        "M2_pj_per_useful_mac": 0.935995,
+        "M3_bits_per_useful_mac": 5.0,
+        "remote_6final_sha256": {
+          "6_final.odb": "e6e10d9b03a01cce94c5aa93028cd4309d808e0eb09256399579c5766dd50e0a",
+          "6_final.v": "a2d87bee1a16c5548b052a7c0c3e569e84cf94494ac95f925696d32399c5c18a",
+          "6_final.spef": "0e8e38a3b4792e86c1779ad078fcc2b2ff26f777563018597d8a660e072b7a78",
+          "6_final.sdc": "5aa40819fc7a84a0061126f6a3946d7961235999a87a221feb254a9c95bf4077"
+        }
+      }
+    }
+  },
+  "partial_6final_no_opensta_m2": {
+    "asap7/int4_g128_mac256": {
+      "design": "int4_g128_mac256",
+      "platform": "asap7",
+      "setup_slack_margin_ps": 0,
+      "stage": "6_final_spef_no_opensta_m2",
+      "cell_area_um2": 6876.09,
+      "core_utilization": 0.568572,
+      "setup_worst_slack_ns": -0.205344,
+      "hold_worst_slack_ns": 0.012142,
+      "setup_violation_count": 47,
+      "hold_violation_count": 0,
+      "route_drc_violations": 0,
+      "gl_verilator_replay": "PASS",
+      "M2_pj_per_useful_mac": null,
+      "M3_bits_per_useful_mac": 4.65625,
+      "remote_6final_sha256": {
+        "6_final.odb": "d31a315fa138fa8a7081f53789f5cece2f25d10609da39a611b6de5dbb136593",
+        "6_final.v": "5937b98a1d93eb4ab0fe93442851746ef07412ed5053b43a7121c5707c581883",
+        "6_final.spef": "09dfb4de0019fec273475ff0d98a789bc66beca5e71ae0a44d669b760ee77139",
+        "6_final.sdc": "9e73bfc1c68881318ed2fa85e6784acb51391c16fe3bb68c439d51dae54e681e"
+      },
+      "note": "ORFS 6_final.spef + 0 DRC + Verilator GL parity PASS completed; OpenSTA M2 power was not run because server-restart cleanup deallocated the cloud EDA VM before STA."
+    }
+  },
+  "pairwise_comparisons": {
+    "asap7": {
+      "cv_gemv_r18_p16t16": {
+        "mxfp4_e2m1_mac256": {
+          "area_pct": -22.79,
+          "M1_pct": 52.36,
+          "M2_pct": -15.71,
+          "M3_pct": 2.63,
+          "fmax_pct": 22.44,
+          "power_pct": -15.98,
+          "dominates_M1_M2_M3": false
+        },
+        "nvfp4_e2m1_e4m3_mac256": {
+          "area_pct": -45.04,
+          "M1_pct": 125.86,
+          "M2_pct": -35.96,
+          "M3_pct": -2.5,
+          "fmax_pct": 28.37,
+          "power_pct": -35.76,
+          "dominates_M1_M2_M3": true
+        }
+      },
+      "cv_gemv_r18_g32sh_p16t16": {
+        "cv_gemv_r18_p16t16": {
+          "area_pct": 2.33,
+          "M1_pct": -1.88,
+          "M2_pct": 1.71,
+          "M3_pct": 0.12,
+          "fmax_pct": -2.55,
+          "power_pct": 1.71,
+          "dominates_M1_M2_M3": false
+        },
+        "mxfp4_e2m1_mac256": {
+          "area_pct": -20.99,
+          "M1_pct": 49.51,
+          "M2_pct": -14.27,
+          "M3_pct": 2.75,
+          "fmax_pct": 19.32,
+          "power_pct": -14.54,
+          "dominates_M1_M2_M3": false
+        },
+        "nvfp4_e2m1_e4m3_mac256": {
+          "area_pct": -43.76,
+          "M1_pct": 121.62,
+          "M2_pct": -34.87,
+          "M3_pct": -2.38,
+          "fmax_pct": 25.1,
+          "power_pct": -34.66,
+          "dominates_M1_M2_M3": true
+        }
+      }
+    },
+    "nangate45": {
+      "cv_gemv_r18_p16t16": {
+        "nvfp4_e2m1_e4m3_mac256": {
+          "area_pct": -38.65,
+          "M1_pct": 63.53,
+          "M2_pct": -28.66,
+          "M3_pct": -2.5,
+          "fmax_pct": 75.57,
+          "power_pct": -28.43,
+          "dominates_M1_M2_M3": true
+        }
+      },
+      "cv_gemv_r18_g32sh_p16t16": {
+        "cv_gemv_r18_p16t16": {
+          "area_pct": 2.12,
+          "M1_pct": -2.08,
+          "M2_pct": 2.07,
+          "M3_pct": 0.12,
+          "fmax_pct": 0.48,
+          "power_pct": 2.07,
+          "dominates_M1_M2_M3": false
+        },
+        "nvfp4_e2m1_e4m3_mac256": {
+          "area_pct": -37.35,
+          "M1_pct": 60.12,
+          "M2_pct": -27.19,
+          "M3_pct": -2.38,
+          "fmax_pct": 76.41,
+          "power_pct": -26.95,
+          "dominates_M1_M2_M3": true
+        }
+      }
+    }
+  },
+  "published_sota1_baselines_readonly": {
+    "source_readonly": "prior_r17_baseline_summary",
+    "asap7": {},
+    "nangate45": {}
+  }
+}

@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke-parity-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install lightweight dependencies
+        run: |
+          python3 -m pip install --upgrade pip numpy
+          sudo apt-get update
+          sudo apt-get install -y verilator
+      - name: Run C11 / Node.js / Python 3-runtime bit-exact parity smoke check
+        run: python3 tests/smoke_parity.py
+      - name: Python syntax check
+        run: |
+          python3 -m py_compile rtl/cv_gemv_quant.py rtl/corvel_rtl_runner.py \
+            llm_eval/quant_ops.py llm_eval/stream_qwen2.py llm_eval/smooth_g32.py \
+            llm_eval/run_cloud2a_in_sample.py llm_eval/run_unseen_eval.py \
+            pnr/parse_6final_summary.py tests/smoke_parity.py
+      - name: Verilator RTL lint
+        run: |
+          for sv in rtl/core_r18.sv rtl/core_r18_g32sh.sv rtl/core_r17.sv; do
+            verilator --lint-only -GP=16 -GT=16 -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM "$sv"
+          done
+          for sv in rtl/int4_g128_mac256.sv rtl/mxfp4_e2m1_mac256.sv rtl/nvfp4_e2m1_e4m3_mac256.sv; do
+            verilator --lint-only -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM "$sv"
+          done
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c SHA256SUMS.txt
