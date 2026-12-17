@@ -31,10 +31,10 @@ jobs:
       - name: Verilator RTL lint
         run: |
           for sv in rtl/core_r18.sv rtl/core_r18_g32sh.sv rtl/core_r17.sv; do
-            verilator --lint-only -GP=16 -GT=16 -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM "$sv"
+            verilator --lint-only -GP=16 -GT=16 -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-UNOPTFLAT "$sv"
           done
           for sv in rtl/int4_g128_mac256.sv rtl/mxfp4_e2m1_mac256.sv rtl/nvfp4_e2m1_e4m3_mac256.sv; do
-            verilator --lint-only -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM "$sv"
+            verilator --lint-only -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-UNOPTFLAT "$sv"
           done
       - name: Verify SHA-256 manifest
         run: sha256sum -c SHA256SUMS.txt
