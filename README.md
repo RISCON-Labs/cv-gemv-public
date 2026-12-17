@@ -84,8 +84,8 @@ Full WikiText-2 test split (`146/146` windows, `299,008` tokens) + `5x500` zero-
 python3 tests/smoke_parity.py
 
 # 2. Optional: lint SystemVerilog RTL with Verilator (P=16, T=16 target configuration)
-verilator --lint-only -GP=16 -GT=16 -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM rtl/core_r18.sv
-verilator --lint-only -GP=16 -GT=16 -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM rtl/core_r18_g32sh.sv
+verilator --lint-only -GP=16 -GT=16 -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-UNOPTFLAT rtl/core_r18.sv
+verilator --lint-only -GP=16 -GT=16 -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-UNOPTFLAT rtl/core_r18_g32sh.sv
 
 # 3. Optional: verify CBMC arithmetic & rounded-shift proofs (requires cbmc)
 cbmc cbmc/harness_g32sh_round_shift.c --function proof_g32sh_identity_exhaustive --bounds-check --signed-overflow-check
@@ -93,3 +93,5 @@ cbmc cbmc/harness_g32sh_round_shift.c --function proof_g32sh_identity_exhaustive
 # 4. Verify repository file digests
 shasum -a 256 -c SHA256SUMS.txt
 ```
+
+**Verilator `-Wno-UNOPTFLAT` note:** `.github/workflows/ci.yml` passes `-Wno-UNOPTFLAT` to Verilator 5.032 because unpacked combinational reduction-tree arrays in `rtl/core_r18.sv` (and `rtl/core_r18_g32sh.sv`, e.g., `choice` and `tile_tree.v`) feed earlier tree levels into later indices of the same array, triggering Verilator's conservative whole-array `UNOPTFLAT` lint warning without altering simulation semantics. Independent Yosys 0.70 formal LEC and structural audits confirm `0` latches (`$dlatch`), `0` combinational loops, and `0` unproven `$equiv` mismatches.
